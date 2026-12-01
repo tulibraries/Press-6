@@ -72,7 +72,7 @@ ENV RAILS_ENV=${RAILS_ENV} \
 
 RUN apk add -U --no-cache \
     bash=${BASH_VERSION} \
-    busybox=1.37.0-r31 \
+    busybox=1.37.0-r32 \
     gcompat=${GCOMPAT_VERSION} \
     imagemagick=7.1.2.35-r0 \
     jemalloc=5.3.0-r6 \
@@ -80,7 +80,7 @@ RUN apk add -U --no-cache \
     libxslt=${LIBXSLT_VERSION} \
     postgresql17-client=${POSTGRESQL_VERSION} \
     shared-mime-info=2.4-r7 \
-    ssl_client=1.37.0-r31 \
+    ssl_client=1.37.0-r32 \
     tzdata=${TZDATA_VERSION}
 
 COPY --from=builder /usr/local/bundle /usr/local/bundle
