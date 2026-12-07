@@ -51,6 +51,23 @@ We defined a Makefile with many useful commands for local development. These com
 * To run docker lint: ```make lint```
     * This depends on hadolint. Run `brew install hadolint` to make this available locally.
 
+## Running Tests
+
+```sh
+bundle exec rspec              # full suite
+bundle exec rspec spec/system  # system specs only
+```
+
+System specs tagged `js: true` run in headless Chrome through [Cuprite](https://github.com/rubycdp/cuprite) (configured in `spec/support/capybara.rb`). Other system specs use `rack_test` and need no browser. Cuprite talks to Chrome directly, so a local Chrome or Chromium install is all that's needed; there is no ChromeDriver. If Chrome isn't found, set `BROWSER_PATH` to its executable.
+
+To watch a JS spec run in a visible browser, turn off headless mode and optionally slow each step down (in seconds):
+
+```sh
+HEADLESS=false SLOWMO=0.5 bundle exec rspec spec/system/admin_search_spec.rb
+```
+
+When a system spec fails, a screenshot is saved to `tmp/capybara/`.
+
 ## Deployment
 ### QA
 * Deploys to https://tupress-qa.k8s.temple.edu

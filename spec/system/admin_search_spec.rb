@@ -25,6 +25,7 @@ RSpec.describe "Admin index search", type: :system, js: true do
 
   it "searches from the admin index page" do
     visit admin_faqs_path
+    expect(page.driver).to be_a(Capybara::Cuprite::Driver)
 
     fill_in "search", with: "Alpha"
     find_field("search").send_keys(:enter)
