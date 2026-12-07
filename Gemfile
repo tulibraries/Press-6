@@ -77,14 +77,13 @@ end
 
 group :test do
   gem "capybara", ">= 2.15"
+  gem "cuprite", "~> 0.20.0"
   gem "factory_bot_rails"
   gem "orderly"
   gem "rails-controller-testing"
   gem "rspec-activemodel-mocks"
   gem "rspec-rails"
-  gem "selenium-webdriver"
   gem "shoulda-matchers", "~> 8.0"
   gem "simplecov"
   gem "simplecov-lcov"
-  gem "webdrivers", "5.3.1"
 end
