@@ -1,11 +1,11 @@
 # hadolint global ignore=DL3006,DL3026
 
 ARG BASE_IMAGE="harbor.k8s.temple.edu/library/ruby:4.0-alpine"
-ARG BASH_VERSION="5.3.9-r1"
-ARG GCOMPAT_VERSION="1.1.0-r4"
+ARG BASH_VERSION="5.3.9-r2"
+ARG GCOMPAT_VERSION="1.1.0-r5"
 ARG LIBJPEG_TURBO_VERSION="3.1.3-r0"
 ARG LIBXSLT_VERSION="1.1.43-r4"
-ARG POSTGRESQL_VERSION="17.12-r0"
+ARG POSTGRESQL_VERSION="17.12-r1"
 ARG TZDATA_VERSION="2026f-r0"
 
 FROM "${BASE_IMAGE}" AS builder
@@ -28,9 +28,9 @@ RUN apk add -U --no-cache \
     bash=${BASH_VERSION} \
     build-base=0.5-r4 \
     gcompat=${GCOMPAT_VERSION} \
-    git=2.54.1-r0 \
-    yaml=0.2.5-r2 \
-    yaml-dev=0.2.5-r2 \
+    git=2.56.1-r0 \
+    yaml=0.2.7-r0 \
+    yaml-dev=0.2.7-r0 \
     libjpeg-turbo-dev=${LIBJPEG_TURBO_VERSION} \
     libxslt-dev=${LIBXSLT_VERSION} \
     libxml2-dev=2.13.9-r5 \
@@ -72,7 +72,7 @@ ENV RAILS_ENV=${RAILS_ENV} \
 
 RUN apk add -U --no-cache \
     bash=${BASH_VERSION} \
-    busybox=1.37.0-r32 \
+    busybox=1.38.0-r9 \
     gcompat=${GCOMPAT_VERSION} \
     imagemagick=7.1.2.36-r0 \
     jemalloc=5.3.0-r6 \
@@ -80,7 +80,7 @@ RUN apk add -U --no-cache \
     libxslt=${LIBXSLT_VERSION} \
     postgresql17-client=${POSTGRESQL_VERSION} \
     shared-mime-info=2.4-r7 \
-    ssl_client=1.37.0-r32 \
+    ssl_client=1.38.0-r9 \
     tzdata=${TZDATA_VERSION}
 
 COPY --from=builder /usr/local/bundle /usr/local/bundle
