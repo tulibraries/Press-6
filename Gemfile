@@ -77,7 +77,7 @@ end
 
 group :test do
   gem "capybara", ">= 2.15"
-  gem "cuprite", "~> 0.20.0"
+  gem "cuprite", "~> 1.0"
   gem "factory_bot_rails"
   gem "orderly"
   gem "rails-controller-testing"
