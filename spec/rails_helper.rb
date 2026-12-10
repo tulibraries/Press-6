@@ -10,8 +10,25 @@ require "rspec/rails"
 require "support/factory_bot"
 require "capybara/rails"
 require "action_text/system_test_helper"
+require "capybara/cuprite"
 
+Capybara.javascript_driver = :cuprite_chrome
+Capybara.default_max_wait_time = 5
+# Rails writes failure screenshots here (default is tmp/screenshots); CI uploads this folder.
+Capybara.save_path = Rails.root.join("tmp/capybara")
 
+# Not named :cuprite, because Rails' driven_by replaces a driver with that name with its own defaults.
+# Set HEADLESS=false to watch the browser locally; SLOWMO (seconds) slows each step.
+Capybara.register_driver :cuprite_chrome do |app|
+  Capybara::Cuprite::Driver.new(
+    app,
+    process_timeout: 20,
+    timeout: 10,
+    window_size: [ 1200, 800 ],
+    headless: ENV["HEADLESS"] != "false",
+    slowmo: ENV["SLOWMO"]&.to_f
+  )
+end
 
 Rails.root.glob("spec/support/**/*.rb").each { |f| require f }
 
@@ -89,7 +106,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :system, js: true) do
-    driven_by :cuprite
+    driven_by :cuprite_chrome
   end
 
 
