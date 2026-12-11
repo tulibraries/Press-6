@@ -244,7 +244,7 @@ GEM
       rake (~> 13.3)
     hashie (5.2.0)
       logger
-    honeybadger (6.10.2)
+    honeybadger (6.10.3)
       logger
       ostruct
     httparty (0.25.1)
