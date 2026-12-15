@@ -20,8 +20,7 @@ module Admin
       @entity.public_send(field).purge
 
       flash[:notice] = "Uploaded file detached"
-      redirect_to url_for(controller: params[:controller], action: :show, id: params[:id], only_path: true)
-    end
+      redirect_to url_for(controller: controller_path, action: :edit, id: entity.to_param, only_path: true), allow_other_host: false    end
 
     private
 
