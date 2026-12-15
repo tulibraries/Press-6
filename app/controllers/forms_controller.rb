@@ -4,13 +4,13 @@ class FormsController < ApplicationController
   before_action :set_form_type, only: [:new, :create]
 
   def new
-    @form = (params[:form].present? ? Form.new(params[:form]) : Form.new)
+    @form = (params[:form].present? ? Form.new(form_params) : Form.new)
     @notice = flash.now[:notice] if :notice.present?
     load_form_page_context
   end
 
   def create
-    @form = Form.new(params[:form])
+    @form = Form.new(form_params)
     @form.request = request
     load_form_page_context
 
@@ -82,6 +82,59 @@ class FormsController < ApplicationController
       TurnstileService.verify(
         token: params["cf-turnstile-response"],
         remote_ip: request.remote_ip
+      )
+    end
+
+    def form_params
+      params.expect(
+        form: [:form_type,
+        :request_type,
+        :name,
+        :email,
+        :phone,
+        :university,
+        :department,
+        :address_line_1,
+        :address_line_2,
+        :city,
+        :state,
+        :zip,
+        :country,
+        :website,
+        :add_to_mailing_list,
+        :book_title,
+        :media_type,
+        :request_statement,
+        :address_type,
+        :instructor,
+        :course_title,
+        :projected_enrollment,
+        :semester_taught,
+        :requested_book1,
+        :requested_book2,
+        :requested_book3,
+        :format,
+        :authorized_bookstore,
+        :book_author_editor,
+        :chapter_title,
+        :chapter_author_editor,
+        :page_numbers,
+        :reprint_price,
+        :your_publisher,
+        :reprint_title,
+        :publication_editor_author,
+        :number_of_pages,
+        :number_of_copies,
+        :publication_date,
+        :rights_requested,
+        :e_catalog,
+        :print_catalog,
+        :remove_from_mailing_list,
+        :removal_description,
+        :new_and_special_news,
+        :comments,
+        :survey,
+        subjects: []]
       )
     end
 end

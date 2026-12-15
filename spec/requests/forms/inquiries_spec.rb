@@ -42,5 +42,20 @@ RSpec.describe "Inquiries", type: :request do
     expect(ActionMailer::Base.deliveries.count).to eq(1)
   end
 
+  it "accepts multiple preferred subjects" do
+    post(form_path(type: form_type), params: {
+      form: form_params.merge(
+        form_type:,
+        subjects: ["", "African American Studies", "Anthropology"]
+      )
+    })
+
+    expect(response).to redirect_to(root_path)
+    expect(ActionMailer::Base.deliveries.first.body.raw_source).to include(
+      "African American Studies",
+      "Anthropology"
+    )
+  end
+
   it_behaves_like "email form"
 end
