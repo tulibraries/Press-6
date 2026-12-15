@@ -36,6 +36,15 @@ RSpec.shared_examples "email form" do
       expect(the_email.body.raw_source).to include(*form_params.values.flatten.compact_blank)
     end
 
+    it "ignores unpermitted form fields" do
+      params[:form][:unexpected_field] = "should not be included"
+
+      post(form_path(type: form_type), params:)
+
+      expect(response).to redirect_to(root_path)
+      expect(the_email.body.raw_source).not_to include("should not be included")
+    end
+
     it "fails on erroneous field options" do
       if form_type == "inquiries"
         params[:form][:add_to_mailing_list] = "1"
